@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Detective Math: Misteri Trigonometri</title>
+<meta name="claude:search" content="Game edukasi matematika bertema detektif untuk siswa SMA kelas XI. Pemain memecahkan kasus lewat soal trigonometri, membaca materi, mengisi refleksi, dan mendapat level detektif. Mirip kuis interaktif atau game investigasi.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#0a0d1f;--card:#141a3a;--card2:#1d1646;--gold:#f5c542;--pur:#8b5cf6;--txt:#e9ecff;--mut:#9aa3d0;--ok:#34d399;--bad:#f87171;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 0,#2a1766 0,transparent 45%),radial-gradient(circle at 90% 100%,#10285e 0,transparent 50%),var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,Roboto,sans-serif;line-height:1.55}
+#top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 14px;background:#0a0d1fd9;backdrop-filter:blur(8px);border-bottom:1px solid #f5c54233}
+#top b{color:var(--gold)}
+.btn{background:linear-gradient(135deg,var(--pur),#5b3fd6);color:#fff;border:0;border-radius:12px;padding:11px 18px;font-size:1rem;font-weight:600;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px #8b5cf655}
+.btn.gold{background:linear-gradient(135deg,#f5c542,#d99a12);color:#201400}
+.btn.ghost{background:#ffffff14;padding:7px 12px;font-size:.9rem}
+.page{display:none;max-width:860px;margin:0 auto;padding:18px 14px 40px}
+.page.on{display:block;animation:in .5s ease}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.card{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #f5c54233;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 8px 24px #0006}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--gold);margin:.3em 0}
+h1{font-size:clamp(1.9rem,6vw,3rem);text-align:center;letter-spacing:1px}
+.center{text-align:center}
+.big{font-size:4rem;animation:fl 3s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px) rotate(-6deg)}}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.menu button{padding:22px 12px;background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #f5c54255;border-radius:16px;color:var(--txt);font-size:1.05rem;cursor:pointer;transition:.2s}
+.menu button:hover{transform:translateY(-4px);border-color:var(--gold)}
+.menu span{display:block;font-size:2.2rem}
+table{border-collapse:collapse;width:100%;text-align:center}
+th,td{border:1px solid #f5c54233;padding:7px}
+th{background:#8b5cf633;color:var(--gold)}
+.wrap{overflow-x:auto}
+.f{background:#0a0d1f;border-left:4px solid var(--gold);padding:8px 12px;border-radius:8px;margin:8px 0;font-family:Consolas,monospace}
+.bar{height:10px;background:#ffffff1a;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pur),var(--gold));transition:.5s}
+.tag{display:inline-block;padding:2px 10px;border-radius:20px;font-size:.8rem;background:#f5c54222;color:var(--gold)}
+.opt{display:flex;gap:10px;width:100%;text-align:left;background:#ffffff0f;border:1px solid #8b5cf666;color:var(--txt);border-radius:12px;padding:11px 12px;margin:8px 0;font-size:1rem;cursor:pointer;transition:.2s}
+.opt:hover:not(:disabled){background:#8b5cf633}
+.opt b{color:var(--gold);min-width:1.4em}
+.opt.ok{background:#34d39933;border-color:var(--ok);animation:pop .5s}
+.opt.no{background:#f8717133;border-color:var(--bad);animation:shake .4s}
+@keyframes pop{50%{transform:scale(1.04)}}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#fb{display:none;margin-top:10px;padding:12px;border-radius:12px;background:#0a0d1f}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.stats div{background:#ffffff0f;border-radius:12px;padding:10px}
+.stats strong{display:block;font-size:1.8rem;color:var(--gold)}
+select,textarea{width:100%;background:#0a0d1f;color:var(--txt);border:1px solid #8b5cf666;border-radius:10px;padding:10px;font-size:1rem;font-family:inherit}
+label{display:block;margin-top:12px;font-weight:600}
+ul{padding-left:20px}
+</style>
+</head>
+<body>
+<div id="top">
+  <b>🔍 Detective Math</b>
+  <span>⭐ <b id="tScore">0</b> · <span id="tLvl">Pemula</span></span>
+  <span><button class="btn ghost" id="snd">🔊</button> <button class="btn ghost" id="home">🏠 Menu</button></span>
+</div>
+
+<section class="page on" id="p-start">
+  <div class="card center">
+    <div class="big">🕵️</div>
+    <h1>DETECTIVE MATH</h1>
+    <h2>Misteri Trigonometri</h2>
+    <p>Sebuah kasus misterius menantimu, Detektif! Pecahkan soal trigonometri untuk mengumpulkan petunjuk dan ungkap pelakunya. 🔎 🧩 🗂️ ❓</p>
+    <button class="btn gold" onclick="show('menu')">▶ MULAI</button>
+  </div>
+</section>
+
+<section class="page" id="p-menu">
+  <h1>🗂️ Ruang Investigasi</h1>
+  <p class="center">Pilih tahap penyelidikanmu.</p>
+  <div class="menu">
+    <button onclick="show('tujuan')"><span>🎯</span>Tujuan Pembelajaran</button>
+    <button onclick="show('materi')"><span>📖</span>Materi</button>
+    <button onclick="startQuiz()"><span>🔎</span>Latihan Soal</button>
+    <button onclick="show('refleksi')"><span>💭</span>Refleksi</button>
+  </div>
+  <div class="card"><div>Level: <b id="mLvl">Pemula</b> · Skor: <b id="mScore">0</b></div><div class="bar"><i id="mBar"></i></div></div>
+</section>
+
+<section class="page" id="p-tujuan">
+  <div class="card"><h2>🎯 Tujuan Pembelajaran</h2>
+  <ul>
+    <li>Memahami konsep dasar trigonometri.</li>
+    <li>Mengenal perbandingan sinus, cosinus, dan tangen.</li>
+    <li>Menentukan nilai sin, cos, dan tan pada segitiga siku-siku.</li>
+    <li>Memahami sudut istimewa trigonometri.</li>
+    <li>Menerapkan konsep trigonometri dalam kehidupan sehari-hari.</li>
+    <li>Meningkatkan kemampuan berpikir kritis dan memecahkan masalah.</li>
+  </ul>
+  <button class="btn" onclick="show('materi')">Lanjut ke Materi ➜</button></div>
+</section>
+
+<section class="page" id="p-materi">
+  <h1>📖 Berkas Materi</h1>
+  <div class="card"><h3>1. Pengertian Trigonometri</h3>
+  <p>Trigonometri (dari bahasa Yunani <i>trigonon</i> = segitiga dan <i>metron</i> = ukuran) adalah cabang matematika yang mempelajari hubungan antara sudut dan panjang sisi segitiga, terutama segitiga siku-siku.</p></div>
+
+  <div class="card"><h3>2. Segitiga Siku-siku</h3>
+  <svg viewBox="0 0 320 190" style="max-width:360px;width:100%;display:block;margin:auto">
+    <polygon points="40,160 280,160 280,40" fill="#8b5cf622" stroke="#f5c542" stroke-width="2"/>
+    <rect x="262" y="142" width="18" height="18" fill="none" stroke="#f5c542"/>
+    <path d="M70 160 A30 30 0 0 0 64 148" fill="none" stroke="#34d399" stroke-width="2"/>
+    <text x="78" y="152" fill="#34d399" font-size="16">θ</text>
+    <text x="150" y="182" fill="#e9ecff" font-size="14">samping</text>
+    <text x="288" y="105" fill="#e9ecff" font-size="14">depan</text>
+    <text x="120" y="90" fill="#f5c542" font-size="14" transform="rotate(-18 120 90)">miring (hipotenusa)</text>
+  </svg>
+  <p>Terhadap sudut θ: <b>sisi depan</b> berhadapan dengan θ, <b>sisi samping</b> menempel pada θ, dan <b>sisi miring</b> berhadapan dengan sudut siku-siku (sisi terpanjang). Teorema Pythagoras: depan² + samping² = miring².</p></div>
+
+  <div class="card"><h3>3. Perbandingan &amp; Rumus Trigonometri</h3>
+  <div class="f">sin θ = depan / miring</div>
+  <div class="f">cos θ = samping / miring</div>
+  <div class="f">tan θ = depan / samping = sin θ / cos θ</div>
+  <p>Tips mengingat: <b>SOH – CAH – TOA</b> (Sin = Opposite/Hypotenuse, Cos = Adjacent/Hypotenuse, Tan = Opposite/Adjacent).</p></div>
+
+  <div class="card"><h3>4. Sudut Istimewa</h3>
+  <div class="wrap"><table>
+  <tr><th>θ</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th></tr>
+  <tr><th>sin</th><td>0</td><td>1/2</td><td>√2/2</td><td>√3/2</td><td>1</td></tr>
+  <tr><th>cos</th><td>1</td><td>√3/2</td><td>√2/2</td><td>1/2</td><td>0</td></tr>
+  <tr><th>tan</th><td>0</td><td>√3/3</td><td>1</td><td>√3</td><td>tak terdefinisi</td></tr>
+  </table></div></div>
+
+  <div class="card"><h3>5. Identitas Dasar</h3>
+  <div class="f">sin²θ + cos²θ = 1</div>
+  <div class="f">tan θ = sin θ / cos θ</div>
+  <div class="f">1 + tan²θ = 1 / cos²θ</div></div>
+
+  <div class="card"><h3>6. Contoh Soal</h3>
+  <p><b>Contoh 1.</b> Segitiga siku-siku dengan sisi depan 6, samping 8. Tentukan sin θ, cos θ, tan θ.</p>
+  <ol><li>Miring = √(6² + 8²) = √100 = 10.</li><li>sin θ = 6/10 = 3/5; cos θ = 8/10 = 4/5; tan θ = 6/8 = 3/4.</li></ol>
+  <p><b>Contoh 2.</b> Tentukan nilai sin 30° + cos 60° · tan 45°.</p>
+  <ol><li>sin 30° = 1/2, cos 60° = 1/2, tan 45° = 1.</li><li>Hasil = 1/2 + (1/2)(1) = 1.</li></ol></div>
+
+  <div class="card"><h3>7. Penerapan dalam Kehidupan</h3>
+  <ul><li>Menghitung tinggi gedung, pohon, atau menara dari sudut elevasi.</li><li>Menentukan kemiringan tangga, atap, dan jalan.</li><li>Navigasi kapal dan pesawat, serta pemetaan wilayah.</li><li>Teknik sipil, arsitektur, dan penyelidikan forensik (menentukan lintasan peluru atau tinggi pelaku).</li></ul>
+  <button class="btn gold" onclick="startQuiz()">Mulai Latihan Soal 🔎</button></div>
+</section>
+
+<section class="page" id="p-quiz">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px"><span>Kasus <b id="qn">1</b>/<b id="qt">16</b></span><span>⭐ Skor: <b id="qs">0</b></span><span id="ql">Pemula</span></div>
+    <div class="bar" style="margin-top:8px"><i id="qb"></i></div>
+  </div>
+  <div class="card"><span class="tag" id="qd"></span><h3 id="qq" style="color:var(--txt);font-family:inherit"></h3><div id="qo"></div><div id="fb"></div>
+  <p class="center"><button class="btn gold" id="nx" style="display:none" onclick="nextQ()">Petunjuk Berikutnya ➜</button></p></div>
+</section>
+
+<section class="page" id="p-hasil">
+  <div class="card center"><div class="big" id="hIc">🏆</div><h1>Kasus Selesai!</h1>
+  <h2 id="hPred"></h2>
+  <div class="stats"><div><strong id="hS">0</strong>Total Skor</div><div><strong id="hB">0</strong>Benar</div><div><strong id="hW">0</strong>Salah</div></div>
+  <p id="hMsg"></p>
+  <button class="btn gold" onclick="startQuiz()">🔁 Ulangi Permainan</button>
+  <button class="btn" onclick="show('refleksi')">💭 Isi Refleksi</button>
+  <button class="btn ghost" onclick="show('menu')">🏠 Menu Utama</button></div>
+</section>
+
+<section class="page" id="p-refleksi">
+  <div class="card"><h2>💭 Refleksi Detektif</h2>
+  <label>1. Apakah saya sudah memahami konsep dasar trigonometri?</label>
+  <select id="r1"><option>Sudah paham</option><option>Cukup paham</option><option>Belum paham</option></select>
+  <label>2. Materi apa yang paling mudah saya pahami?</label>
+  <select id="r2"><option>Perbandingan sin, cos, tan</option><option>Sudut istimewa</option><option>Identitas dasar</option><option>Soal cerita</option></select>
+  <label>3. Materi apa yang masih sulit saya pahami?</label>
+  <select id="r3"><option>Perbandingan sin, cos, tan</option><option>Sudut istimewa</option><option>Identitas dasar</option><option>Soal cerita</option></select>
+  <label>4. Apakah saya mampu menerapkan trigonometri dalam kehidupan sehari-hari?</label>
+  <select id="r4"><option>Mampu</option><option>Sedikit mampu</option><option>Belum mampu</option></select>
+  <label>5. Apa yang akan saya lakukan untuk meningkatkan pemahaman saya?</label>
+  <select id="r5"><option>Mengulang materi</option><option>Mengerjakan lebih banyak soal</option><option>Bertanya kepada guru/teman</option><option>Belajar kelompok</option></select>
+  <label>Pendapat dan catatan saya:</label>
+  <textarea id="r6" rows="4" placeholder="Tuliskan pendapatmu di sini..."></textarea>
+  <p><button class="btn gold" onclick="saveRef()">Kirim Refleksi</button></p>
+  <div id="rOut" class="f" style="display:none"></div></div>
+</section>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var on=true,ac=null;
+function beep(f,d,t){if(!on)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.type=t||"sine";o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.stop(ac.currentTime+d)}catch(e){}}
+$("snd").onclick=function(){on=!on;this.textContent=on?"🔊":"🔇";beep(600,.1)};
+$("home").onclick=function(){show("menu")};
+function show(id){document.querySelectorAll(".page").forEach(function(p){p.classList.remove("on")});$("p-"+id).classList.add("on");window.scrollTo(0,0);beep(440,.08);upd()}
+
+var Q=[
+["m","Pada segitiga siku-siku, sin θ sama dengan …",["sisi depan / sisi miring","sisi samping / sisi miring","sisi depan / sisi samping","sisi miring / sisi depan","sisi samping / sisi depan"],"Sinus adalah perbandingan sisi depan terhadap sisi miring (SOH)."],
+["m","Segitiga siku-siku memiliki sisi 3, 4, dan 5 (5 sisi miring). Jika sudut α berhadapan dengan sisi 3, nilai sin α adalah …",["3/5","4/5","3/4","5/3","4/3"],"sin α = depan/miring = 3/5."],
+["m","Nilai cos 60° adalah …",["1/2","√3/2","√2/2","1","0"],"Dari tabel sudut istimewa, cos 60° = 1/2."],
+["m","Nilai tan 45° adalah …",["1","0","√3","√3/3","1/2"],"Pada 45°, sisi depan dan samping sama panjang sehingga tan 45° = 1."],
+["m","Nilai sin 90° + cos 0° adalah …",["2","1","0","3","1/2"],"sin 90° = 1 dan cos 0° = 1, jadi jumlahnya 2."],
+["m","Segitiga siku-siku memiliki sisi depan 5, samping 12, dan miring 13. Nilai cos θ adalah …",["12/13","5/13","5/12","13/12","13/5"],"cos θ = samping/miring = 12/13."],
+["s","Jika sin θ = 3/5 dan θ sudut lancip, nilai cos θ adalah …",["4/5","3/4","5/4","2/5","1/5"],"cos θ = √(1 − sin²θ) = √(1 − 9/25) = √(16/25) = 4/5."],
+["s","Jika sin θ = 5/13 dan cos θ = 12/13, nilai tan θ adalah …",["5/12","12/5","13/5","5/13","12/13"],"tan θ = sin θ / cos θ = (5/13)/(12/13) = 5/12."],
+["s","Sebuah tangga 10 m bersandar pada dinding dan membentuk sudut 60° dengan tanah. Tinggi dinding yang dicapai tangga adalah …",["5√3 m","5 m","5√2 m","10√3 m","10 m"],"Tinggi = 10 · sin 60° = 10 · √3/2 = 5√3 m."],
+["s","Bayangan sebuah pohon di tanah 12 m saat sudut elevasi matahari 45°. Tinggi pohon adalah …",["12 m","6 m","12√2 m","6√3 m","12√3 m"],"tan 45° = tinggi/12, sehingga tinggi = 12 · 1 = 12 m."],
+["s","Benang layang-layang sepanjang 20 m membentuk sudut 30° dengan tanah. Tinggi layang-layang dari tanah adalah …",["10 m","10√3 m","20√3 m","5 m","20 m"],"Tinggi = 20 · sin 30° = 20 · 1/2 = 10 m."],
+["s","Nilai sin 30° · cos 60° + tan 45° adalah …",["5/4","1","3/4","1/4","2"],"(1/2)(1/2) + 1 = 1/4 + 1 = 5/4."],
+["h","Nilai sin 60° · cos 30° − cos 60° · sin 30° adalah …",["1/2","1","0","√3/2","1/4"],"(√3/2)(√3/2) − (1/2)(1/2) = 3/4 − 1/4 = 1/2."],
+["h","Bentuk sederhana dari (1 − cos²θ) / sin θ adalah …",["sin θ","cos θ","tan θ","1","cos²θ"],"1 − cos²θ = sin²θ, sehingga sin²θ / sin θ = sin θ."],
+["h","Detektif berdiri 30 m dari kaki gedung. Sudut elevasi puncak gedung 60° dan tinggi mata detektif 1,5 m. Tinggi gedung adalah …",["30√3 + 1,5 m","30 + 1,5 m","10√3 + 1,5 m","30√3 m","15√3 + 1,5 m"],"Tinggi dari mata = 30 · tan 60° = 30√3 m. Tambahkan tinggi mata: 30√3 + 1,5 m."],
+["h","Jika tan θ = 3/4 dan θ sudut lancip, nilai sin θ + cos θ adalah …",["7/5","1","5/7","12/25","1/5"],"Sisi depan 3, samping 4, miring 5. sin θ = 3/5, cos θ = 4/5, jumlahnya 7/5."]
+];
+var DN={m:"Mudah",s:"Sedang",h:"Sulit"};
+var S={o:[],i:0,sc:0,ok:0,no:0,done:false,best:0};
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function lvl(s){return s>=110?"Master Detektif":s>=60?"Investigator":"Pemula"}
+function upd(){var s=S.sc,l=lvl(s);$("tScore").textContent=s;$("tLvl").textContent=l;$("mLvl").textContent=l;$("mScore").textContent=s;$("mBar").style.width=Math.min(100,s/Q.length/10*100)+"%"}
+function startQuiz(){S.o=shuf(Q.map(function(_,i){return i}));S.i=0;S.sc=0;S.ok=0;S.no=0;$("qt").textContent=Q.length;show("quiz");render()}
+function render(){
+  var q=Q[S.o[S.i]],L="ABCDE";S.done=false;
+  var opts=shuf(q[2].map(function(t,i){return{t:t,c:i===0}}));
+  $("qn").textContent=S.i+1;$("qs").textContent=S.sc;$("ql").textContent="🕵️ "+lvl(S.sc);
+  $("qb").style.width=(S.i/Q.length*100)+"%";$("qd").textContent="Tingkat: "+DN[q[0]];
+  $("qq").textContent=q[1];$("fb").style.display="none";$("nx").style.display="none";
+  var h=$("qo");h.innerHTML="";
+  opts.forEach(function(o,i){
+    var b=document.createElement("button");b.className="opt";b.innerHTML="<b>"+L[i]+".</b><span></span>";b.lastChild.textContent=o.t;b.dataset.c=o.c?1:0;
+    b.onclick=function(){answer(b,q)};h.appendChild(b)});
+  upd()}
+function answer(b,q){
+  if(S.done)return;S.done=true;
+  var good=b.dataset.c==="1",fb=$("fb"),right;
+  document.querySelectorAll(".opt").forEach(function(x){x.disabled=true;if(x.dataset.c==="1"){x.classList.add("ok");right=x}});
+  if(good){S.sc+=10;S.ok++;beep(700,.12);setTimeout(function(){beep(950,.18)},120);
+    fb.innerHTML="✅ <b>Petunjuk ditemukan! +10 poin.</b> Hebat, analisismu tajam, Detektif!<br><br>💡 Pembahasan: ";}
+  else{S.no++;b.classList.add("no");beep(180,.35,"sawtooth");
+    fb.innerHTML="❌ <b>Belum tepat (+0 poin).</b> Jawaban benar: <b>"+right.firstChild.textContent+" "+right.lastChild.textContent+"</b><br><br>💡 Pembahasan: ";}
+  fb.appendChild(document.createTextNode(q[3]));fb.style.display="block";
+  $("qs").textContent=S.sc;$("ql").textContent="🕵️ "+lvl(S.sc);
+  $("qb").style.width=((S.i+1)/Q.length*100)+"%";upd();
+  var n=$("nx");n.style.display="inline-block";n.textContent=S.i+1>=Q.length?"Lihat Hasil Akhir 🏁":"Petunjuk Berikutnya ➜"}
+function nextQ(){S.i++;if(S.i>=Q.length)return finish();render()}
+function finish(){
+  var pct=S.ok/Q.length*100,p,ic,m;
+  if(pct>=85){p="🏆 Master Detektif Legendaris";ic="🏆";m="Luar biasa! Kasus terpecahkan sempurna."}
+  else if(pct>=60){p="🔎 Investigator Handal";ic="🔎";m="Bagus! Sedikit lagi menuju Master Detektif."}
+  else{p="🕵️ Detektif Pemula";ic="🕵️";m="Teruslah berlatih. Baca ulang materi lalu coba lagi!"}
+  $("hPred").textContent=p;$("hIc").textContent=ic;$("hMsg").textContent=m+" Level akhir: "+lvl(S.sc)+".";
+  $("hS").textContent=S.sc;$("hB").textContent=S.ok;$("hW").textContent=S.no;
+  show("hasil");beep(523,.15);setTimeout(function(){beep(659,.15)},160);setTimeout(function(){beep(784,.3)},320)}
+function saveRef(){
+  var t=["Pemahaman konsep: "+$("r1").value,"Paling mudah: "+$("r2").value,"Masih sulit: "+$("r3").value,"Penerapan sehari-hari: "+$("r4").value,"Rencana: "+$("r5").value];
+  var o=$("rOut");o.innerHTML="";t.forEach(function(x){var d=document.createElement("div");d.textContent="• "+x;o.appendChild(d)});
+  var c=$("r6").value.trim();if(c){var d=document.createElement("div");d.textContent="📝 Catatan: "+c;o.appendChild(d)}
+  var e=document.createElement("div");e.innerHTML="<br>✅ Refleksi tersimpan. Terima kasih, Detektif!";o.appendChild(e);o.style.display="block";beep(800,.15)}
+upd();
+</script>
+</body>
+</html>
